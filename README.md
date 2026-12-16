@@ -1,8 +1,15 @@
 # Auditor de cookies AEPD (Drupal / WordPress)
 
+**Drupal (Klaro!) · WordPress (CookieYes, Complianz, Cookiebot, Borlabs Cookie, Real Cookie Banner, tarteaucitron.io)**
+
 Skill para asistentes de IA (Claude, Claude Code, Cursor, Gemini, OpenCode, Antigravity…) que los convierte en un **auditor técnico de cookies** según la normativa española: artículo 22.2 de la LSSI-CE, RGPD y la Guía sobre el uso de las cookies de la AEPD.
 
-Está pensada para webs en **Drupal con el módulo Klaro!** y **WordPress con tarteaucitron.io** u otro gestor de consentimiento (CMP).
+Está pensada para webs en:
+
+- **Drupal** con el módulo **Klaro!**
+- **WordPress** con los gestores de consentimiento (CMP) más habituales: **CookieYes, Complianz, Cookiebot, Borlabs Cookie, Real Cookie Banner, tarteaucitron.io** u otros.
+
+Los principios valen para cualquier CMP; la skill sabe cómo bloquea los scripts cada uno de estos y cuáles son sus puntos débiles. Si no sabes qué CMP usa una web, la identifica a partir del código fuente.
 
 Su enfoque: **lo que demuestra el cumplimiento es el comportamiento del navegador**, no solo la configuración del banner. Por eso, además de revisar el código y la configuración, guía al usuario para comprobar con las herramientas de desarrollo qué cookies y peticiones aparecen antes y después de responder al banner.
 
@@ -13,7 +20,7 @@ Su enfoque: **lo que demuestra el cumplimiento es el comportamiento del navegado
 ## Qué revisa
 
 1. **Bloqueo previo**: nada no exento (cookies, localStorage, píxeles, pings de Consent Mode «avanzado») antes de un consentimiento afirmativo.
-2. **Scripts que el CMP no controla**: código inyectado por la CDN (Google tag gateway, Cloudflare Zaraz), scripts que se ejecutan antes del CMP, cargas duplicadas de GTM, iframes `noscript` y herramientas de terceros como CRM, email marketing o chats.
+2. **Scripts que el CMP no controla**: código inyectado por la CDN (Google tag gateway, Cloudflare Zaraz), scripts que se ejecutan antes del CMP, cargas duplicadas de GTM, iframes `noscript` y herramientas de terceros como CRM, email marketing o chats. En WordPress, además: plugins con analítica propia (Site Kit, MonsterInsights, píxeles de WooCommerce…), plugins de caché y optimización que rompen el bloqueo, y Google Consent Mode en modo avanzado.
 3. **Simetría** entre «Aceptar» y «Rechazar» en la primera capa.
 4. **Sin casillas premarcadas** en el panel granular.
 5. **Información clara**: finalidades concretas, cookies propias o de terceros, sin «mejorar tu experiencia».
@@ -62,11 +69,11 @@ Añade el contenido de `SKILL.md` al archivo de reglas o instrucciones que use t
 **Drupal con Klaro!**
 > Revisa la configuración exportada de Klaro (archivos `klaro.*.yml` en la carpeta de configuración), el módulo que carga Google Tag y las plantillas Twig. Comprueba que cada servicio no esencial tiene `default: false`, que tiene sus scripts asignados como fuentes y que el enlace de revocación del pie de página es correcto.
 
-**WordPress con tarteaucitron.io**
-> Inspecciona `header.php`, `functions.php`, los plugins activos y la configuración de tarteaucitron. Verifica que ningún script de Google Analytics, Meta Pixel u otra herramienta se carga fuera de `tarteaucitron.job`.
+**WordPress (cualquier CMP)**
+> Esta web WordPress usa [CookieYes / Complianz / Cookiebot / Borlabs / Real Cookie Banner / tarteaucitron]. Inspecciona `header.php`, `functions.php` y los plugins activos. Verifica que ningún script de Google Analytics, Meta Pixel u otra herramienta se carga sin pasar por el CMP, y revisa si los plugins de caché u optimización pueden estar rompiendo el bloqueo.
 
 **Antes de añadir una herramienta nueva**
-> Vamos a añadir Hotjar (o GTM, Brevo, un chat…). Dime cómo configurarlo en Klaro/tarteaucitron para que no se cargue nada antes del consentimiento.
+> Vamos a añadir Hotjar (o GTM, Brevo, un chat…). Dime cómo configurarlo en nuestro CMP para que no se cargue nada antes del consentimiento.
 
 ### En un chat (Claude, Gemini…)
 
@@ -74,7 +81,7 @@ Añade el contenido de `SKILL.md` al archivo de reglas o instrucciones que use t
 > Quiero auditar mi web [URL]. Guíame paso a paso para hacer la prueba en el navegador y dime qué capturas y qué código necesitas. Luego genera el informe.
 
 **Código fuente y configuración**
-> Te paso el código fuente de mi página (Ctrl+U) y la configuración del banner. Usa la skill de auditoría de cookies AEPD para revisarlos:
+> Te paso el código fuente de mi página (Ctrl+U) y la configuración del banner. Usa la skill de auditoría de cookies AEPD para revisarlos. Si no sabes qué gestor de cookies uso, identifícalo:
 > [pegar aquí]
 
 **Textos del banner**
@@ -89,7 +96,7 @@ Añade el contenido de `SKILL.md` al archivo de reglas o instrucciones que use t
 
 ## Cómo probar tu web (resumen)
 
-1. Abre una ventana de incógnito **nueva** y borra los datos del sitio.
+1. Abre una ventana de incógnito **nueva** y borra los datos del sitio. Si la web tiene caché de página, púrgala tras cada cambio.
 2. Prueba preferentemente en Chrome/Chromium: la protección antirrastreo de Firefox puede ocultar peticiones que otros visitantes sí harían.
 3. Sin tocar el banner, revisa en DevTools las pestañas **Red/Network** y **Cookies**.
 4. Repite tras «Aceptar» y, después de volver a limpiar, tras «Rechazar», cambiando también de página.
