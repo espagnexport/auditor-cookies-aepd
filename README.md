@@ -112,6 +112,7 @@ Lo esperado: antes de responder al banner y tras rechazar, ninguna cookie ni pet
 - [¿Te pueden sancionar por tu política de cookies? (EspagnExport)](https://www.espagnexport.com/es/posibles-sanciones-politica-de-cookies)
 
 ---
+**Aviso:** esta skill ofrece una auditoría técnica y orientativa. No sustituye el asesoramiento jurídico ni la consulta de la normativa vigente (LSSI-CE, RGPD) y de las guías e informes de la AEPD, que pueden actualizarse. Los resultados de una IA pueden contener errores: verifícalos siempre en el navegador y en las fuentes oficiales.
 
 ## Contribuir
 
